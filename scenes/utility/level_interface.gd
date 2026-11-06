@@ -28,7 +28,7 @@ func _ready():
 		if parent.level_number and parent.level_number != 0:
 			pass #тут добавить назначение следующей сцены
 
-func _process(delta):
+func _process(_delta):
 	win.visible = check_for_win()
 	lives_label.text = str(extra_lives)
 	

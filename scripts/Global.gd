@@ -11,7 +11,48 @@ var broken_bricks : Dictionary[String, int]
 var current_goal : Dictionary[String, int]
 var endless_goal : Dictionary[String, int]
 var extra_lives : int = 2
-var active_bonuses : Array[String]
+
+enum bonus {
+	BIG_BALL,
+	SMALL_BALL,
+	THREE_BALLS,
+	STICKY_BALL,
+	BIG_RAMP,
+	SMALL_RAMP,
+	STICKY_RAMP,
+	DED,
+	LIFE
+}
+var active_bonuses : Array[bonus]
+signal bonus_added(bonus_name : bonus)
+signal bonus_ended(bonus_name : bonus)
+
+func _ready() -> void:
+	bonus_added.connect(log_bonus_added)
+	bonus_ended.connect(log_bonus_ended)
+
+func log_bonus_added(t: bonus) -> void:
+	print("[SIGNAL] Global.bonus_added: ", bonus.keys()[t])
+	
+	match t:
+		bonus.BIG_BALL:
+			if active_bonuses.has(bonus.SMALL_BALL):
+				active_bonuses.erase(bonus.SMALL_BALL)
+		bonus.SMALL_BALL:
+			if active_bonuses.has(bonus.BIG_BALL):
+				active_bonuses.erase(bonus.BIG_BALL)
+			active_bonuses.erase(bonus.SMALL_BALL)
+			#small_ball - это обычный шарик, не храним лишние переменные
+		bonus.BIG_RAMP:
+			if active_bonuses.has(bonus.SMALL_RAMP):
+				active_bonuses.erase(bonus.SMALL_RAMP)
+		bonus.SMALL_RAMP:
+			if active_bonuses.has(bonus.BIG_RAMP):
+				active_bonuses.erase(bonus.BIG_RAMP)
+			active_bonuses.erase(bonus.SMALL_RAMP)
+
+func log_bonus_ended(t: bonus) -> void:
+	print("[SIGNAL] Global.bonus_ended: ", bonus.keys()[t])
 
 func get_goal_progress() -> float:
 	var total : int = 0

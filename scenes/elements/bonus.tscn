@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://3u8cgykwy5kb"]
+
+[ext_resource type="Script" uid="uid://cj012peyaks67" path="res://scenes/elements/bonus.gd" id="1_qyu88"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j3yc3"]
+radius = 23.0
+
+[node name="Bonus" type="RigidBody2D" unique_id=1998925250]
+gravity_scale = 0.0
+linear_velocity = Vector2(0, 70)
+linear_damp_mode = 1
+script = ExtResource("1_qyu88")
+
+[node name="skin" type="ColorRect" parent="." unique_id=1104152930]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="pickup" type="Area2D" parent="." unique_id=475583898]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pickup" unique_id=182643389]
+shape = SubResource("CircleShape2D_j3yc3")
+
+[connection signal="body_entered" from="pickup" to="." method="_on_pickup_body_entered"]

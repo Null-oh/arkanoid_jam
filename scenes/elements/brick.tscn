@@ -7,7 +7,7 @@ friction = 0.0
 bounce = 1.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j3yc3"]
-size = Vector2(72, 38)
+size = Vector2(70, 36)
 
 [node name="Brick" type="StaticBody2D" unique_id=639669360]
 physics_material_override = SubResource("PhysicsMaterial_phcul")
@@ -20,22 +20,21 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -35.0
-offset_top = -17.5
+offset_top = -18.0
 offset_right = 35.0
-offset_bottom = 18.5
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="collision" type="Area2D" parent="." unique_id=93420127]
 
 [node name="shape" type="CollisionShape2D" parent="collision" unique_id=868371358]
-position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_j3yc3")
-debug_color = Color(1, 0.87058824, 0.972549, 0.10980392)
+debug_color = Color(0.84969395, 0.00027896583, 0.775998, 0.10980392)
 
-[node name="shape" type="CollisionShape2D" parent="." unique_id=1610127035]
-position = Vector2(0, 1)
+[node name="bound_shape" type="CollisionShape2D" parent="." unique_id=1610127035]
 shape = SubResource("RectangleShape2D_j3yc3")
-debug_color = Color(1, 0.87058824, 0.972549, 0.10980392)
+disabled = true
+debug_color = Color(0.7788613, 0.9630353, 0.91013575, 0.10980392)
 
 [connection signal="body_entered" from="collision" to="." method="_on_collision_body_entered"]
