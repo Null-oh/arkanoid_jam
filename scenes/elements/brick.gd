@@ -32,7 +32,8 @@ func _on_collision_body_entered(body: Node2D) -> void:
 		if bonus >= 0:
 			bonus_instance = bonus_scene.instantiate()
 			bonus_instance.type = bonus
-			get_parent().add_child(bonus_instance)
+			get_parent().call_deferred("add_child", bonus_instance)
+			#get_parent().add_child(bonus_instance)
 			bonus_instance.global_position = self.global_position
 		
 		self.queue_free()

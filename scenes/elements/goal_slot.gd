@@ -4,12 +4,15 @@ extends HBoxContainer
 @export_enum("sugar", "apple", "strawberry") var ingredient : String
 ## Ввести 0, чтобы удалить слот
 @export_range(0, 50, 1, "suffix:шт") var amount : int
+@export var endless : bool = 0
 
 @onready var icon = $icon #ВРЕМЕННАЯ ИКОНКА
 @onready var quantity = $quantity
 
-
 func _ready():
+	if endless:
+		return
+	
 	if amount == 0 or ingredient == "":
 		self.queue_free()
 		return
@@ -26,7 +29,7 @@ func set_slot():
 		"apple": icon.color = Color(0.946, 0.382, 0.392, 1.0)
 		"strawberry": icon.color = Color(0.711, 0.227, 0.37, 1.0)
 
-func _process(delta):
+func _process(_delta):
 	if Global.broken_bricks.has(ingredient):
 		quantity.text = str(Global.broken_bricks[ingredient]) + "/" + str(amount)
 	else:

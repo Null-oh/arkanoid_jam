@@ -6,10 +6,20 @@ var endless_record : int
 var levels : Array[int] #все уровни, которые добавили в игру (по номерам для простоты)
 var completed_levels : Array[int]
 
+func set_next_level(previous_level: int):
+	match previous_level:
+		1:
+			pass
+		2:
+			pass
+		3:
+			pass
+
 #level info
 var broken_bricks : Dictionary[String, int]
 var current_goal : Dictionary[String, int]
 var endless_goal : Dictionary[String, int]
+var endless_score : int = 0
 var extra_lives : int = 2
 
 enum bonus {

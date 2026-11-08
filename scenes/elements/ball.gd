@@ -17,11 +17,19 @@ func _ready() -> void:
 
 func _integrate_forces(state):
 	if start:
+		#if not ramp.launch_coords.is_finite():
+			#push_error("launch_coords BAD: %s" % ramp.launch_coords)
+			#start = false
+			#return
 		state.transform.origin = ramp.launch_coords
 		state.linear_velocity = Vector2.ZERO
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if start:
+			if not ramp.launch_coords.is_finite():
+				push_error("launch_coords BAD: %s" % ramp.launch_coords)
+				start = false
+				return
 			linear_velocity = Vector2(-200, -200).normalized() * speed
 			start = false

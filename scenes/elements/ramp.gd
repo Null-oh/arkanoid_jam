@@ -4,7 +4,7 @@ extends StaticBody2D
 var launch_coords : Vector2
 @onready var start : bool = false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	launch_coords = launch.global_position
 
 func _unhandled_input(event: InputEvent) -> void:

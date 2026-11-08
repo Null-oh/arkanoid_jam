@@ -16,6 +16,7 @@ extends Node2D
 @export var DED : int = 0
 @export var LIFE : int = 0
 var level_bonuses : Dictionary
+
 var all_bricks : Array
 
 @onready var boundries = $boundries
@@ -41,7 +42,6 @@ func _ready():
 		"LIFE" = LIFE
 	}
 	
-	#all_bricks = bricks.get_children()
 	all_bricks = bricks.find_children("*", "StaticBody2D", true)
 	print("ON LEVEL bricks = ", all_bricks)
 	set_bonuses()

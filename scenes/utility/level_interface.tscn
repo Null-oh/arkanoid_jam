@@ -7,7 +7,6 @@
 script = ExtResource("1_d5gdc")
 
 [node name="start" type="MarginContainer" parent="." unique_id=554373298]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -90,6 +89,7 @@ layout_mode = 2
 text = "EXIT"
 
 [node name="win" type="MarginContainer" parent="." unique_id=1718101150]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -138,6 +138,59 @@ layout_mode = 2
 text = "NEXT"
 
 [node name="exit" type="Button" parent="win/NinePatchRect/MarginContainer/VBoxContainer" unique_id=1184924366]
+layout_mode = 2
+text = "EXIT"
+
+[node name="pause" type="MarginContainer" parent="." unique_id=1551315686]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 200
+
+[node name="NinePatchRect" type="NinePatchRect" parent="pause" unique_id=1493289427]
+layout_mode = 2
+
+[node name="temp" type="ColorRect" parent="pause/NinePatchRect" unique_id=1744524619]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.51007515, 0.51007515, 0.51007515, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="pause/NinePatchRect" unique_id=150845166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="pause/NinePatchRect/MarginContainer" unique_id=373418283]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 25
+alignment = 1
+
+[node name="Label" type="Label" parent="pause/NinePatchRect/MarginContainer/VBoxContainer" unique_id=1477569696]
+layout_mode = 2
+text = "PAUSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="resume" type="Button" parent="pause/NinePatchRect/MarginContainer/VBoxContainer" unique_id=2047984010]
+layout_mode = 2
+text = "BACK"
+
+[node name="exit" type="Button" parent="pause/NinePatchRect/MarginContainer/VBoxContainer" unique_id=206340566]
 layout_mode = 2
 text = "EXIT"
 
@@ -228,3 +281,6 @@ text = "I I"
 [connection signal="pressed" from="fail/NinePatchRect/MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="win/NinePatchRect/MarginContainer/VBoxContainer/next" to="." method="_on_next_pressed"]
 [connection signal="pressed" from="win/NinePatchRect/MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="pause/NinePatchRect/MarginContainer/VBoxContainer/resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="pause/NinePatchRect/MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="header/MarginContainer/HBoxContainer/right_side/pause" to="." method="_on_pause_pressed"]
