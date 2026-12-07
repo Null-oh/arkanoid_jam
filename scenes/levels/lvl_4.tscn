@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://d13eas350vjlf"]
+
+[ext_resource type="Script" uid="uid://dldwelvwdmia" path="res://scenes/levels/basic_level.gd" id="1_a6fhx"]
+[ext_resource type="PackedScene" uid="uid://tb1uixtl4kok" path="res://scenes/elements/ball.tscn" id="2_o5i11"]
+[ext_resource type="Script" uid="uid://ef14o27uv24x" path="res://scenes/utility/boundries.gd" id="3_5pk66"]
+[ext_resource type="PackedScene" uid="uid://cwgssm1qeea48" path="res://scenes/elements/ramp.tscn" id="4_giwed"]
+[ext_resource type="PackedScene" uid="uid://bfathjtreo2v0" path="res://scenes/utility/level_interface.tscn" id="5_a1k4o"]
+[ext_resource type="PackedScene" uid="uid://cxk8o3405r448" path="res://scenes/utility/stages.tscn" id="6_2rmxl"]
+[ext_resource type="PackedScene" uid="uid://ciodxunuhar6a" path="res://scenes/elements/brick.tscn" id="7_o5i11"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a381f"]
+size = Vector2(512, 16)
+
+[node name="LevelTemplate" type="Node2D" unique_id=408841835 node_paths=PackedStringArray("bricks")]
+script = ExtResource("1_a6fhx")
+bricks = NodePath("stages")
+BIG_BALL = 2
+SMALL_BALL = 2
+
+[node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("2_o5i11")]
+position = Vector2(709.0921, 556.4441)
+ramp = NodePath("../Ramp")
+
+[node name="boundries" type="StaticBody2D" parent="." unique_id=122778602]
+position = Vector2(248, 400)
+script = ExtResource("3_5pk66")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="boundries" unique_id=532917472]
+polygon = PackedVector2Array(252, 400, 252, -250, -248, -250, -248, 400, -253, 400, -253, -255, 257, -255, 257, 400)
+
+[node name="death" type="Area2D" parent="boundries" unique_id=551862995]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundries/death" unique_id=497944358]
+position = Vector2(0, 400)
+shape = SubResource("RectangleShape2D_a381f")
+debug_color = Color(1, 0, 0.3254902, 0.41960785)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1894085355]
+anchor_mode = 0
+
+[node name="Ramp" parent="." unique_id=1870165492 instance=ExtResource("4_giwed")]
+position = Vector2(246, 778)
+
+[node name="interface" parent="." unique_id=2042947597 instance=ExtResource("5_a1k4o")]
+
+[node name="start" parent="interface" index="0" unique_id=554373298]
+visible = false
+
+[node name="goal_slot" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="0" unique_id=645192039]
+ingredient = "blackberry"
+amount = 7
+
+[node name="goal_slot2" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="1" unique_id=1485594006]
+ingredient = "lemon"
+amount = 6
+
+[node name="goal_slot3" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="2" unique_id=1919045899]
+ingredient = "strawberry"
+amount = 7
+
+[node name="stages" parent="." unique_id=1854406920 instance=ExtResource("6_2rmxl")]
+current_tab = 1
+
+[node name="first" parent="stages" index="1" unique_id=1619710488]
+visible = false
+
+[node name="Brick" parent="stages/first" index="1" unique_id=639669360 instance=ExtResource("7_o5i11")]
+position = Vector2(494, 545.453)
+sugar_coma = true
+ingredient = "lemon"
+
+[node name="Brick2" parent="stages/first" index="2" unique_id=236504541 instance=ExtResource("7_o5i11")]
+position = Vector2(401, 483.6824)
+ingredient = "strawberry"
+
+[node name="Brick7" parent="stages/first" index="3" unique_id=179687618 instance=ExtResource("7_o5i11")]
+position = Vector2(592, 483.6824)
+ingredient = "strawberry"
+
+[node name="Brick3" parent="stages/first" index="4" unique_id=1237713933 instance=ExtResource("7_o5i11")]
+position = Vector2(331, 545.453)
+ingredient = "blackberry"
+
+[node name="Brick8" parent="stages/first" index="5" unique_id=2008704556 instance=ExtResource("7_o5i11")]
+position = Vector2(656, 545.453)
+ingredient = "blackberry"
+
+[node name="Brick4" parent="stages/first" index="6" unique_id=1726527048 instance=ExtResource("7_o5i11")]
+position = Vector2(331, 624)
+ingredient = "strawberry"
+
+[node name="Brick9" parent="stages/first" index="7" unique_id=296314389 instance=ExtResource("7_o5i11")]
+position = Vector2(656, 624)
+ingredient = "strawberry"
+
+[node name="Brick5" parent="stages/first" index="8" unique_id=25297362 instance=ExtResource("7_o5i11")]
+position = Vector2(394, 693.3008)
+ingredient = "blackberry"
+
+[node name="Brick10" parent="stages/first" index="9" unique_id=1666443200 instance=ExtResource("7_o5i11")]
+position = Vector2(592, 693.02234)
+ingredient = "blackberry"
+
+[node name="Brick6" parent="stages/first" index="10" unique_id=1561110270 instance=ExtResource("7_o5i11")]
+position = Vector2(494, 765.5297)
+sugar_coma = true
+ingredient = "lemon"
+
+[node name="second" parent="stages" index="2" unique_id=1020656321]
+visible = true
+
+[node name="Brick" parent="stages/second" index="1" unique_id=382849023 instance=ExtResource("7_o5i11")]
+position = Vector2(494, 545.453)
+ingredient = "strawberry"
+
+[node name="Brick2" parent="stages/second" index="2" unique_id=803741112 instance=ExtResource("7_o5i11")]
+position = Vector2(401, 483.6824)
+ingredient = "strawberry"
+
+[node name="Brick7" parent="stages/second" index="3" unique_id=891034010 instance=ExtResource("7_o5i11")]
+position = Vector2(592, 483.6824)
+ingredient = "strawberry"
+
+[node name="Brick3" parent="stages/second" index="4" unique_id=974430560 instance=ExtResource("7_o5i11")]
+position = Vector2(331, 545.453)
+sugar_coma = true
+ingredient = "lemon"
+
+[node name="Brick8" parent="stages/second" index="5" unique_id=2083732254 instance=ExtResource("7_o5i11")]
+position = Vector2(656, 545.453)
+sugar_coma = true
+ingredient = "lemon"
+
+[node name="Brick4" parent="stages/second" index="6" unique_id=256144354 instance=ExtResource("7_o5i11")]
+position = Vector2(331, 624)
+sugar_coma = true
+ingredient = "lemon"
+
+[node name="Brick9" parent="stages/second" index="7" unique_id=795328961 instance=ExtResource("7_o5i11")]
+position = Vector2(656, 624)
+sugar_coma = true
+ingredient = "lemon"
+
+[node name="Brick5" parent="stages/second" index="8" unique_id=1102113490 instance=ExtResource("7_o5i11")]
+position = Vector2(394, 693.3008)
+ingredient = "blackberry"
+
+[node name="Brick10" parent="stages/second" index="9" unique_id=1747694395 instance=ExtResource("7_o5i11")]
+position = Vector2(592, 693.02234)
+ingredient = "blackberry"
+
+[node name="Brick6" parent="stages/second" index="10" unique_id=1411995734 instance=ExtResource("7_o5i11")]
+position = Vector2(494, 765.5297)
+ingredient = "blackberry"
+
+[connection signal="body_entered" from="boundries/death" to="boundries" method="_on_death_body_entered"]
+
+[editable path="interface"]
+[editable path="stages"]
