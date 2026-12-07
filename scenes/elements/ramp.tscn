@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cwgssm1qeea48"]
 
 [ext_resource type="Script" uid="uid://c4jv06gdavsj1" path="res://scenes/elements/ramp.gd" id="1_v4v25"]
-[ext_resource type="Texture2D" uid="uid://tuhygg7yreik" path="res://assets/img/ramp/База.png" id="2_4qecs"]
+[ext_resource type="Texture2D" uid="uid://biy1e2ktfuxhm" path="res://assets/img/ramp/Миник.png" id="2_4qecs"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v4v25"]
 friction = 0.0
@@ -39,8 +39,10 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_4qecs")
+stretch_mode = 3
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=165966168]
+[node name="shape" type="CollisionPolygon2D" parent="." unique_id=165966168]
+scale = Vector2(0.705, 1)
 polygon = PackedVector2Array(97, 0, 90, -9, 80, -15, 60, -18, 40, -19, 10, -20, 0, -20, -10, -20, -40, -19, -60, -18, -80, -15, -90, -9, -97, 0)
 
 [node name="launch" type="Marker2D" parent="." unique_id=1916013657]

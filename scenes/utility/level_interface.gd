@@ -38,7 +38,7 @@ func _ready():
 func _process(_delta):
 	if !is_won:
 		win.visible = check_for_win()
-	lives_label.text = str(extra_lives)
+	lives_label.text = str(Global.extra_lives)
 	
 	progress_jar.value = Global.get_goal_progress() * 100.0
 

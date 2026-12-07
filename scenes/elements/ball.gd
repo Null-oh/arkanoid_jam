@@ -1,6 +1,7 @@
 extends RigidBody2D
 
 @export var speed : float = 300.0
+var speed_mult : float = 1.5
 @export var ramp : StaticBody2D
 @onready var start : bool = false
 @onready var ball_texture: TextureRect = $ball_texture
@@ -16,13 +17,26 @@ func _ready() -> void:
 	self.linear_damp_mode = RigidBody2D.DAMP_MODE_REPLACE
 	linear_velocity = Vector2.ZERO
 	
-	Global.bonus_added.connect(set_texture)
+	Global.bonus_added.connect(apply_bonus)
 	Global.bonus_ended.connect(reset_texture)
 
-func set_texture(bonus_name : Global.bonus):
+func apply_bonus(bonus_name : Global.bonus):
+	print("ON BALL: ", bonus_name)
 	match bonus_name:
 		Global.bonus.BIG_BALL:
 			ball_texture.texture = Global.ball_preloads["big"]
+		Global.bonus.SMALL_BALL:
+			ball_texture.texture = Global.ball_preloads["normal"]
+		Global.bonus.FAST_BALL:
+			if Global.active_bonuses.has(Global.bonus.SLOW_BALL):
+				Global.active_bonuses.erase(Global.bonus.SLOW_BALL)
+			linear_velocity *= speed_mult
+		Global.bonus.SLOW_BALL:
+			if Global.active_bonuses.has(Global.bonus.FAST_BALL):
+				Global.active_bonuses.erase(Global.bonus.FAST_BALL)
+			linear_velocity /= speed_mult
+	
+	print("BALL SPEED = ", linear_velocity)
 
 func reset_texture(bonus_name : Global.bonus):
 	match bonus_name:

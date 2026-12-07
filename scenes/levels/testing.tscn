@@ -16,8 +16,6 @@ size = Vector2(512, 16)
 position = Vector2(248, 400)
 script = ExtResource("1_pka5m")
 bricks = NodePath("stages")
-BIG_BALL = 2
-SMALL_BALL = 2
 
 [node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("2_3mgey")]
 position = Vector2(25, -68)
@@ -72,42 +70,49 @@ position = Vector2(0, 392)
 visible = false
 
 [node name="goal_slot" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="0" unique_id=645192039]
-ingredient = "sugar"
-amount = 4
+ingredient = "lemon"
+amount = 10
 
 [node name="goal_slot2" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="1" unique_id=1485594006]
 ingredient = "apple"
 amount = 3
 
 [node name="stages" parent="." unique_id=1854406920 instance=ExtResource("5_pka5m")]
+current_tab = 1
 
-[node name="Brick" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="1" unique_id=639669360 instance=ExtResource("8_u2q58")]
+[node name="first" parent="stages" index="1" unique_id=1619710488]
+visible = false
+
+[node name="Brick" parent="stages/first" index="1" unique_id=639669360 instance=ExtResource("8_u2q58")]
 position = Vector2(320, 32)
 sugar_coma = true
 ingredient = "sugar"
 
-[node name="Brick2" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="2" unique_id=369916967 instance=ExtResource("8_u2q58")]
+[node name="Brick2" parent="stages/first" index="2" unique_id=369916967 instance=ExtResource("8_u2q58")]
 position = Vector2(192, 32)
 sugar_coma = true
 ingredient = "sugar"
 
-[node name="Brick3" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="3" unique_id=238056828 instance=ExtResource("8_u2q58")]
+[node name="Brick3" parent="stages/first" index="3" unique_id=238056828 instance=ExtResource("8_u2q58")]
 position = Vector2(64, 32)
 ingredient = "sugar"
 
-[node name="Brick4" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="4" unique_id=413844840 instance=ExtResource("8_u2q58")]
+[node name="Brick4" parent="stages/first" index="4" unique_id=413844840 instance=ExtResource("8_u2q58")]
 position = Vector2(448, 32)
 ingredient = "sugar"
 
-[node name="Brick" parent="stages/second" parent_id_path=PackedInt32Array(1854406920, 1020656321) index="1" unique_id=2032114727 instance=ExtResource("8_u2q58")]
+[node name="second" parent="stages" index="2" unique_id=1020656321]
+visible = true
+
+[node name="Brick" parent="stages/second" index="1" unique_id=2032114727 instance=ExtResource("8_u2q58")]
 position = Vector2(368, 56)
 ingredient = "apple"
 
-[node name="Brick2" parent="stages/second" parent_id_path=PackedInt32Array(1854406920, 1020656321) index="2" unique_id=317522643 instance=ExtResource("8_u2q58")]
+[node name="Brick2" parent="stages/second" index="2" unique_id=317522643 instance=ExtResource("8_u2q58")]
 position = Vector2(248, 56)
 ingredient = "sugar"
 
-[node name="Brick3" parent="stages/second" parent_id_path=PackedInt32Array(1854406920, 1020656321) index="3" unique_id=201328520 instance=ExtResource("8_u2q58")]
+[node name="Brick3" parent="stages/second" index="3" unique_id=201328520 instance=ExtResource("8_u2q58")]
 position = Vector2(136, 56)
 ingredient = "apple"
 

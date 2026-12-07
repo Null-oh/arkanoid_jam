@@ -45,7 +45,7 @@ func _ready():
 	create_page()
 
 func _process(_delta):
-	lives_label.text = str(extra_lives)
+	lives_label.text = str(Global.extra_lives)
 	progress_jar.value = Global.get_endless_progress() * 100.0
 	score_label.text = str(Global.endless_score)
 	

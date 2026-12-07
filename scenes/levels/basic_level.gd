@@ -9,7 +9,8 @@ extends Node2D
 @export var BIG_BALL : int = 0
 @export var SMALL_BALL : int = 0
 @export var THREE_BALLS : int = 0
-@export var STICKY_BALL : int = 0
+@export var FAST_BALL : int = 0
+@export var SLOW_BALL : int = 0
 @export var BIG_RAMP : int = 0
 @export var SMALL_RAMP : int = 0
 @export var STICKY_RAMP : int = 0
@@ -34,7 +35,8 @@ func _ready():
 		"BIG_BALL" = BIG_BALL,
 		"SMALL_BALL" = SMALL_BALL,
 		"THREE_BALLS" = THREE_BALLS,
-		"STICKY_BALL" = STICKY_BALL,
+		"FAST_BALL" = FAST_BALL,
+		"SLOW_BALL" = SLOW_BALL,
 		"BIG_RAMP" = BIG_RAMP,
 		"SMALL_RAMP" = SMALL_RAMP,
 		"STICKY_RAMP" = STICKY_RAMP,
@@ -43,7 +45,7 @@ func _ready():
 	}
 	
 	all_bricks = bricks.find_children("*", "StaticBody2D", true)
-	print("ON LEVEL bonuses = ", level_bonuses)
+	#print("ON LEVEL bonuses = ", level_bonuses)
 	set_bonuses()
 
 func on_begin():
