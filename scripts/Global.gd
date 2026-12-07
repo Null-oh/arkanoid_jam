@@ -20,13 +20,14 @@ var broken_bricks : Dictionary[String, int]
 var current_goal : Dictionary[String, int]
 var endless_goal : Dictionary[String, int]
 var endless_score : int = 0
-var extra_lives : int = 2
+var extra_lives : int = 3
 
 enum bonus {
 	BIG_BALL,
 	SMALL_BALL,
 	THREE_BALLS,
-	STICKY_BALL,
+	FAST_BALL,
+	SLOW_BALL,
 	BIG_RAMP,
 	SMALL_RAMP,
 	STICKY_RAMP,
@@ -221,6 +222,12 @@ var ball_preloads : Dictionary = {
 	"normal" = preload("res://assets/img/ball/Мяг базовый.png"),
 	"big" = preload("res://assets/img/ball/Мяч огромный.png"),
 	"small"= preload("res://assets/img/ball/Мини пакость.png")
+}
+
+var ramp_preloads : Dictionary = {
+	"normal" = preload("res://assets/img/ramp/База.png"),
+	"small" = preload("res://assets/img/ramp/Миник.png"),
+	"big"  = preload("res://assets/img/ramp/Огромная.png")
 }
 
 var slots_preloads : Dictionary = {

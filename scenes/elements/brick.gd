@@ -57,7 +57,7 @@ func _on_collision_body_entered(body: Node2D) -> void:
 			Global.broken_bricks[ingredient] = 1
 		
 		if bonus >= 0:
-			print("ON BRICK bonus = ", bonus, ", brick ", self.name)
+			#print("ON BRICK bonus = ", bonus, ", brick ", self.name)
 			bonus_instance = bonus_scene.instantiate()
 			bonus_instance.type = bonus
 			get_parent().call_deferred("add_child", bonus_instance)
