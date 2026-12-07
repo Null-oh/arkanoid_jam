@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://ciodxunuhar6a"]
+
+[ext_resource type="Script" uid="uid://dkwthi2psxwgk" path="res://scenes/elements/brick.gd" id="1_1v7ys"]
+[ext_resource type="Texture2D" uid="uid://b0onec6cdlt4c" path="res://assets/img/bricks/малина.png" id="2_y580e"]
+[ext_resource type="Texture2D" uid="uid://k6bohiyjwmr6" path="res://assets/img/bricks/сахарная кома.png" id="3_r3frn"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_phcul"]
+friction = 0.0
+bounce = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_35wq6"]
+size = Vector2(71.666664, 34.545456)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r3frn"]
+size = Vector2(80, 38)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3h1w"]
+size = Vector2(80, 38)
+
+[node name="Brick" type="StaticBody2D" unique_id=639669360]
+physics_material_override = SubResource("PhysicsMaterial_phcul")
+script = ExtResource("1_1v7ys")
+
+[node name="temp_texture" type="ColorRect" parent="." unique_id=790757671]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -18.0
+offset_right = 35.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="texture_actual" type="TextureRect" parent="." unique_id=849290647]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.0
+offset_top = -21.0
+offset_right = 28.25
+offset_bottom = 14.125
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_y580e")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="sugar_coma" type="TextureRect" parent="." unique_id=1937968198]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.875
+offset_top = -20.9375
+offset_right = 28.125
+offset_bottom = 14.0625
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("3_r3frn")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="sugar_collision" type="Area2D" parent="sugar_coma" unique_id=1711656371]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sugar_coma/sugar_collision" unique_id=849351463]
+position = Vector2(34.895832, 17.215908)
+shape = SubResource("RectangleShape2D_35wq6")
+
+[node name="collision" type="Area2D" parent="." unique_id=93420127]
+monitoring = false
+
+[node name="shape" type="CollisionShape2D" parent="collision" unique_id=868371358]
+shape = SubResource("RectangleShape2D_r3frn")
+debug_color = Color(0.84969395, 0.00027896583, 0.775998, 0.10980392)
+
+[node name="bound_shape" type="CollisionShape2D" parent="." unique_id=1610127035]
+shape = SubResource("RectangleShape2D_s3h1w")
+disabled = true
+debug_color = Color(0.7788613, 0.9630353, 0.91013575, 0.10980392)
+
+[connection signal="body_entered" from="sugar_coma/sugar_collision" to="." method="_on_sugar_collision_body_entered"]
+[connection signal="body_exited" from="sugar_coma/sugar_collision" to="." method="_on_sugar_collision_body_exited"]
+[connection signal="body_entered" from="collision" to="." method="_on_collision_body_entered"]

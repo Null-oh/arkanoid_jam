@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://dx5k3d515vnr7"]
+
+[ext_resource type="Script" uid="uid://blxf6nc7rihm" path="res://scenes/levels/endless_level.gd" id="1_vuxau"]
+[ext_resource type="PackedScene" uid="uid://cwgssm1qeea48" path="res://scenes/elements/ramp.tscn" id="2_ku55h"]
+[ext_resource type="PackedScene" uid="uid://cmr2u37n7n4c1" path="res://scenes/utility/endless_interface.tscn" id="3_ifem6"]
+[ext_resource type="Script" uid="uid://ef14o27uv24x" path="res://scenes/utility/boundries.gd" id="4_jebdc"]
+[ext_resource type="PackedScene" uid="uid://tb1uixtl4kok" path="res://scenes/elements/ball.tscn" id="5_c52pb"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v4v25"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j3yc3"]
+radius = 18.110771
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqlib"]
+size = Vector2(512, 16)
+
+[node name="Node2D" type="Node2D" unique_id=1790128407]
+script = ExtResource("1_vuxau")
+
+[node name="Ramp" parent="." unique_id=1870165492 instance=ExtResource("2_ku55h")]
+position = Vector2(248, 800)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1393488866]
+physics_material_override = SubResource("PhysicsMaterial_v4v25")
+gravity_scale = 0.3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1268889064]
+position = Vector2(234, 232)
+shape = SubResource("CircleShape2D_j3yc3")
+
+[node name="endless_interface" parent="." unique_id=2042947597 instance=ExtResource("3_ifem6")]
+
+[node name="goal_slot" parent="endless_interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="0" unique_id=645192039]
+endless = true
+
+[node name="goal_slot2" parent="endless_interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="1" unique_id=1485594006]
+endless = true
+
+[node name="goal_slot3" parent="endless_interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="2" unique_id=1919045899]
+endless = true
+
+[node name="markers" type="Node" parent="." unique_id=1877823082]
+
+[node name="mark1" type="Marker2D" parent="markers" unique_id=1003236664]
+position = Vector2(64, 192)
+
+[node name="mark2" type="Marker2D" parent="markers" unique_id=848260873]
+position = Vector2(192, 192)
+
+[node name="mark3" type="Marker2D" parent="markers" unique_id=735639352]
+position = Vector2(320, 192)
+
+[node name="mark4" type="Marker2D" parent="markers" unique_id=1505210332]
+position = Vector2(448, 192)
+
+[node name="mark5" type="Marker2D" parent="markers" unique_id=1809939546]
+position = Vector2(128, 256)
+
+[node name="mark6" type="Marker2D" parent="markers" unique_id=339683167]
+position = Vector2(256, 256)
+
+[node name="mark7" type="Marker2D" parent="markers" unique_id=1918009397]
+position = Vector2(384, 256)
+
+[node name="mark8" type="Marker2D" parent="markers" unique_id=717090934]
+position = Vector2(64, 320)
+
+[node name="mark9" type="Marker2D" parent="markers" unique_id=530019349]
+position = Vector2(192, 320)
+
+[node name="mark10" type="Marker2D" parent="markers" unique_id=1295242827]
+position = Vector2(320, 320)
+
+[node name="mark11" type="Marker2D" parent="markers" unique_id=931925394]
+position = Vector2(448, 320)
+
+[node name="boundries" type="StaticBody2D" parent="." unique_id=1629855860]
+position = Vector2(248, 408)
+script = ExtResource("4_jebdc")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="boundries" unique_id=285021453]
+polygon = PackedVector2Array(252, 400, 252, -250, -248, -250, -248, 400, -253, 400, -253, -255, 257, -255, 257, 400)
+
+[node name="death" type="Area2D" parent="boundries" unique_id=1135448224]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boundries/death" unique_id=810700738]
+position = Vector2(0, 400)
+shape = SubResource("RectangleShape2D_tqlib")
+debug_color = Color(1, 0, 0.3254902, 0.41960785)
+
+[node name="bricks" type="Node" parent="." unique_id=122903504]
+
+[node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("5_c52pb")]
+position = Vector2(248, 728)
+ramp = NodePath("../Ramp")
+
+[connection signal="body_entered" from="boundries/death" to="boundries" method="_on_death_body_entered"]
+
+[editable path="endless_interface"]

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cxk8o3405r448"]
+
+[ext_resource type="Script" uid="uid://ci4hqvs02iode" path="res://scenes/utility/stages.gd" id="1_6ntf7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e062o"]
+
+[node name="stages" type="TabContainer" unique_id=1854406920]
+offset_left = -248.0
+offset_top = -240.0
+offset_right = 252.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_e062o")
+current_tab = 0
+tabs_visible = false
+script = ExtResource("1_6ntf7")
+
+[node name="first" type="TabBar" parent="." unique_id=1619710488]
+layout_mode = 2
+scrolling_enabled = false
+scroll_to_selected = false
+metadata/_tab_index = 0
+
+[node name="second" type="TabBar" parent="." unique_id=1020656321]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="third" type="TabBar" parent="." unique_id=348218420]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
