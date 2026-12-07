@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hx4htgqqtsl6" path="res://scenes/utility/endless_interface.gd" id="1_2xtgq"]
 [ext_resource type="PackedScene" uid="uid://drhy4w2slw5yq" path="res://scenes/elements/goal_slot.tscn" id="2_s51bp"]
+[ext_resource type="Texture2D" uid="uid://1oiwlirj4swp" path="res://assets/img/interface/жизнь.png" id="3_s51bp"]
 
 [node name="endless_interface" type="CanvasLayer" unique_id=2042947597]
 script = ExtResource("1_2xtgq")
@@ -139,7 +140,7 @@ text = "BACK"
 
 [node name="restart" type="Button" parent="pause/NinePatchRect/MarginContainer/VBoxContainer" unique_id=2023742394]
 layout_mode = 2
-text = "BACK"
+text = "RESTART"
 
 [node name="exit" type="Button" parent="pause/NinePatchRect/MarginContainer/VBoxContainer" unique_id=206340566]
 layout_mode = 2
@@ -226,11 +227,11 @@ alignment = 1
 layout_mode = 2
 alignment = 1
 
-[node name="lives_icon" type="ColorRect" parent="header/MarginContainer/HBoxContainer/right_side/HBoxContainer" unique_id=611835158]
+[node name="lives_icon" type="TextureRect" parent="header/MarginContainer/HBoxContainer/right_side/HBoxContainer" unique_id=1090550091]
 custom_minimum_size = Vector2(25, 25)
 custom_maximum_size = Vector2(25, 25)
 layout_mode = 2
-color = Color(1, 1, 0.2, 1)
+texture = ExtResource("3_s51bp")
 
 [node name="lives_label" type="Label" parent="header/MarginContainer/HBoxContainer/right_side/HBoxContainer" unique_id=1134125845]
 custom_minimum_size = Vector2(25, 25)

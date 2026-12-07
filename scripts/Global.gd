@@ -76,13 +76,24 @@ func get_goal_progress() -> float:
 		return 0.0
 	return float(have) / float(total)
 
+func get_endless_progress() -> float:
+	var total : int = 0
+	var have : int = 0
+	
+	for brick in endless_goal:
+		total += endless_goal[brick]
+		have += mini(broken_bricks.get(brick, 0), endless_goal[brick])
+	
+	if total == 0:
+		return 0.0
+	return float(have) / float(total)
+
 #save info
 var device : String = "":
 	set(value):
 		if device != value:
 			print("DEVICE changed from ", device, " to ", value)
 			device = value
-
 
 var tutorial : bool #0 - not seen, 1 - seen
 var sound_volume : float = 100.0
@@ -98,6 +109,7 @@ func reset_current():
 	broken_bricks.clear()
 	current_goal.clear()
 	endless_goal.clear()
+	endless_score = 0
 	extra_lives = 2
 	active_bonuses = []
 
@@ -169,3 +181,61 @@ func load_game():
 			music_volume = 100.0
 		else:
 			music_volume = data["music_volume"]
+
+#чисто список названий
+var all_ingredients : Array[String] = [
+	"apple",
+	"sugar",
+	"watermelon",
+	"cherry",
+	"walnut",
+	"pear",
+	"blackberry",
+	"strawberry",
+	"lemon",
+	"raspberry",
+	"almond",
+	"plum",
+	"hazelnut",
+	"rosehip"
+]
+
+var bricks_preloads : Dictionary = {
+	"apple" = preload("res://assets/img/bricks/яблоко.png"),
+	"sugar" = preload("res://assets/img/bricks/сахар-1.png"),
+	"watermelon" = preload("res://assets/img/bricks/арбуз.png"),
+	"cherry" = preload("res://assets/img/bricks/вишня.png"),
+	"walnut" = preload("res://assets/img/bricks/грецкий орех.png"),
+	"pear" = preload("res://assets/img/bricks/груша.png"),
+	"blackberry" = preload("res://assets/img/bricks/ежевика.png"),
+	"strawberry" = preload("res://assets/img/bricks/клубника.png"),
+	"lemon" = preload("res://assets/img/bricks/лимон.png"),
+	"raspberry" = preload("res://assets/img/bricks/малина.png"),
+	"almond" = preload("res://assets/img/bricks/миндаль.png"),
+	"plum" = preload("res://assets/img/bricks/слива.png"),
+	"hazelnut" = preload("res://assets/img/bricks/фундук.png"),
+	"rosehip" = preload("res://assets/img/bricks/шиповник.png")
+}
+
+var ball_preloads : Dictionary = {
+	"normal" = preload("res://assets/img/ball/Мяг базовый.png"),
+	"big" = preload("res://assets/img/ball/Мяч огромный.png"),
+	"small"= preload("res://assets/img/ball/Мини пакость.png")
+}
+
+var slots_preloads : Dictionary = {
+	"apple" = preload("res://assets/img/interface/ingredients/Эпл.png"),
+	"sugar" = preload("res://assets/img/interface/ingredients/сахар.png"),
+	"watermelon" = preload("res://assets/img/interface/ingredients/Мелон лемон.png"),
+	"cherry" = preload("res://assets/img/interface/ingredients/Вишенко.png"),
+	"walnut" = preload("res://assets/img/interface/ingredients/Мозг (шутка это грецкий орех).png"),
+	"pear" = preload("res://assets/img/interface/ingredients/Груша нельзя скушать.png"),
+	"blackberry" = preload("res://assets/img/interface/ingredients/Ежевика.png"),
+	"strawberry" = preload("res://assets/img/interface/ingredients/клубнико землянико.png"),
+	"lemon" = preload("res://assets/img/interface/ingredients/Лемон (не мелон).png"),
+	"raspberry" = preload("res://assets/img/interface/ingredients/Малина лучшая ягода на свете любим ценим уважаем.png"),
+	"almond" = preload("res://assets/img/interface/ingredients/Миндаль.png"),
+	"plum" = preload("res://assets/img/interface/ingredients/Слива говнива.png"),
+	"hazelnut" = preload("res://assets/img/interface/ingredients/Фундук.png"),
+	"rosehip" = preload("res://assets/img/interface/ingredients/Шиповник.png"),
+}

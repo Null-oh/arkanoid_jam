@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://du11l155rhcid" path="res://scenes/utility/level_interface.gd" id="1_d5gdc"]
 [ext_resource type="PackedScene" uid="uid://drhy4w2slw5yq" path="res://scenes/elements/goal_slot.tscn" id="2_rva1a"]
+[ext_resource type="Texture2D" uid="uid://1oiwlirj4swp" path="res://assets/img/interface/жизнь.png" id="3_sp0ex"]
 
 [node name="basic_interface" type="CanvasLayer" unique_id=2042947597]
 script = ExtResource("1_d5gdc")
@@ -258,11 +259,11 @@ alignment = 1
 layout_mode = 2
 alignment = 1
 
-[node name="lives_icon" type="ColorRect" parent="header/MarginContainer/HBoxContainer/right_side/HBoxContainer" unique_id=611835158]
+[node name="lives_icon" type="TextureRect" parent="header/MarginContainer/HBoxContainer/right_side/HBoxContainer" unique_id=538432777]
 custom_minimum_size = Vector2(25, 25)
 custom_maximum_size = Vector2(25, 25)
 layout_mode = 2
-color = Color(1, 1, 0.2, 1)
+texture = ExtResource("3_sp0ex")
 
 [node name="lives_label" type="Label" parent="header/MarginContainer/HBoxContainer/right_side/HBoxContainer" unique_id=1134125845]
 custom_minimum_size = Vector2(25, 25)

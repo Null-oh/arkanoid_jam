@@ -43,7 +43,7 @@ func _ready():
 	}
 	
 	all_bricks = bricks.find_children("*", "StaticBody2D", true)
-	print("ON LEVEL bricks = ", all_bricks)
+	print("ON LEVEL bonuses = ", level_bonuses)
 	set_bonuses()
 
 func on_begin():
@@ -62,6 +62,7 @@ func set_bonuses():
 		if all_bricks.size() <= 0:
 			return
 		if level_bonuses.values().all(func(v): return v == 0):
+			print("NO BONUSES")
 			return
 		
 		current_brick = all_bricks.pick_random()
@@ -70,9 +71,9 @@ func set_bonuses():
 		if level_bonuses[random_bonus] <= 0:
 			continue
 		else:
-
 			level_bonuses[random_bonus] -= 1
 			current_brick.bonus = Global.bonus[random_bonus]
+			print("Brick ", current_brick, " set with ", random_bonus)
 			all_bricks.erase(current_brick)
 		
 	

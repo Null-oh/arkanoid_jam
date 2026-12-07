@@ -16,8 +16,8 @@ size = Vector2(512, 16)
 position = Vector2(248, 400)
 script = ExtResource("1_pka5m")
 bricks = NodePath("stages")
-BIG_BALL = 6
-SMALL_BALL = 1
+BIG_BALL = 2
+SMALL_BALL = 2
 
 [node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("2_3mgey")]
 position = Vector2(25, -68)
@@ -64,9 +64,12 @@ position = Vector2(-248, -400)
 anchor_mode = 0
 
 [node name="Ramp" parent="." unique_id=1870165492 instance=ExtResource("4_x2n3b")]
-position = Vector2(-2, 378)
+position = Vector2(0, 392)
 
 [node name="interface" parent="." unique_id=2042947597 instance=ExtResource("7_u2q58")]
+
+[node name="start" parent="interface" index="0" unique_id=554373298]
+visible = false
 
 [node name="goal_slot" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="0" unique_id=645192039]
 ingredient = "sugar"
@@ -79,15 +82,21 @@ amount = 3
 [node name="stages" parent="." unique_id=1854406920 instance=ExtResource("5_pka5m")]
 
 [node name="Brick" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="1" unique_id=639669360 instance=ExtResource("8_u2q58")]
-position = Vector2(360, 96)
+position = Vector2(320, 32)
+sugar_coma = true
 ingredient = "sugar"
 
 [node name="Brick2" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="2" unique_id=369916967 instance=ExtResource("8_u2q58")]
-position = Vector2(240, 96)
+position = Vector2(192, 32)
+sugar_coma = true
 ingredient = "sugar"
 
 [node name="Brick3" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="3" unique_id=238056828 instance=ExtResource("8_u2q58")]
-position = Vector2(128, 96)
+position = Vector2(64, 32)
+ingredient = "sugar"
+
+[node name="Brick4" parent="stages/first" parent_id_path=PackedInt32Array(1854406920, 1619710488) index="4" unique_id=413844840 instance=ExtResource("8_u2q58")]
+position = Vector2(448, 32)
 ingredient = "sugar"
 
 [node name="Brick" parent="stages/second" parent_id_path=PackedInt32Array(1854406920, 1020656321) index="1" unique_id=2032114727 instance=ExtResource("8_u2q58")]
