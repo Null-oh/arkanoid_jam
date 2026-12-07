@@ -14,8 +14,9 @@ size = Vector2(512, 16)
 script = ExtResource("1_eokde")
 bricks = NodePath("stages")
 
-[node name="Ball" parent="." unique_id=445269483 instance=ExtResource("2_ulyey")]
-position = Vector2(273, 332)
+[node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("2_ulyey")]
+position = Vector2(742.1953, 616.9145)
+ramp = NodePath("../Ramp")
 
 [node name="boundries" type="StaticBody2D" parent="." unique_id=122778602]
 position = Vector2(248, 400)
