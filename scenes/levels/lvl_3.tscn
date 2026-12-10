@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dldwelvwdmia" path="res://scenes/levels/basic_level.gd" id="1_ycf2m"]
 [ext_resource type="PackedScene" uid="uid://tb1uixtl4kok" path="res://scenes/elements/ball.tscn" id="2_vwfr0"]
+[ext_resource type="Texture2D" uid="uid://cypm24pe6i7c4" path="res://assets/img/ui/фон уровней.png" id="2_wt5s4"]
 [ext_resource type="Script" uid="uid://ef14o27uv24x" path="res://scenes/utility/boundries.gd" id="3_wt5s4"]
 [ext_resource type="PackedScene" uid="uid://cwgssm1qeea48" path="res://scenes/elements/ramp.tscn" id="4_ufxc7"]
 [ext_resource type="PackedScene" uid="uid://bfathjtreo2v0" path="res://scenes/utility/level_interface.tscn" id="5_6dgo0"]
@@ -14,6 +15,12 @@ size = Vector2(512, 16)
 [node name="LevelTemplate" type="Node2D" unique_id=408841835 node_paths=PackedStringArray("bricks")]
 script = ExtResource("1_ycf2m")
 bricks = NodePath("stages")
+
+[node name="Фон" type="Sprite2D" parent="." unique_id=1968968556]
+position = Vector2(0, -295.68158)
+scale = Vector2(0.41791046, 0.4179104)
+texture = ExtResource("2_wt5s4")
+offset = Vector2(603, 1311)
 
 [node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("2_vwfr0")]
 position = Vector2(273, 487)

@@ -1,6 +1,56 @@
 [gd_scene format=3 uid="uid://dycl8cf17x47g"]
 
 [ext_resource type="Script" uid="uid://cngku7dryuy8w" path="res://scripts/start.gd" id="1_jaeev"]
+[ext_resource type="Texture2D" uid="uid://buyham1t4m4tl" path="res://assets/img/ui/фон стартовое.png" id="2_tn317"]
+[ext_resource type="Texture2D" uid="uid://bp1w2l480u4k0" path="res://assets/img/ui/лого.png" id="3_m8nf6"]
+[ext_resource type="Texture2D" uid="uid://b1vg6jaflje0q" path="res://assets/img/ui/кнопка акцент база.png" id="4_pgjjs"]
+[ext_resource type="Texture2D" uid="uid://dhbm6gbge22xj" path="res://assets/img/ui/кнопка акцент нажата.png" id="5_1nvso"]
+[ext_resource type="Texture2D" uid="uid://dsax3ittkioa3" path="res://assets/img/ui/кнопка акцент ховер.png" id="6_gsp51"]
+[ext_resource type="Texture2D" uid="uid://78xyu5ijjao1" path="res://assets/img/ui/кнопка база.png" id="7_r8uic"]
+[ext_resource type="Texture2D" uid="uid://d1gbq47a4q32h" path="res://assets/img/ui/кнопка база нажата.png" id="8_x1pfr"]
+[ext_resource type="Texture2D" uid="uid://cen0lcm4nf15w" path="res://assets/img/ui/кнопка база ховер.png" id="9_n0tym"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4cnc1"]
+texture = ExtResource("4_pgjjs")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vecap"]
+texture = ExtResource("5_1nvso")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bgwky"]
+texture = ExtResource("6_gsp51")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5p8uh"]
+texture = ExtResource("7_r8uic")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwtsi"]
+texture = ExtResource("8_x1pfr")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_em8fi"]
+texture = ExtResource("9_n0tym")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
 
 [node name="Start" type="Control" unique_id=795251434]
 layout_mode = 3
@@ -11,13 +61,28 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jaeev")
 
+[node name="Главная" type="Sprite2D" parent="." unique_id=989006997]
+position = Vector2(0, -210.00002)
+scale = Vector2(0.41791043, 0.41791043)
+texture = ExtResource("2_tn317")
+offset = Vector2(603, 1311)
+
+[node name="Лого" type="Sprite2D" parent="." unique_id=437729913]
+position = Vector2(252.00002, 143.60918)
+scale = Vector2(0.28458497, 0.28458494)
+texture = ExtResource("3_m8nf6")
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=695801385]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 120.0
+offset_right = 504.0
+offset_bottom = 680.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 theme_override_constants/margin_left = 250
 theme_override_constants/margin_right = 250
 
@@ -27,26 +92,55 @@ theme_override_constants/separation = 20
 alignment = 1
 
 [node name="start" type="Button" parent="MarginContainer/VBoxContainer" unique_id=123970109]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_4cnc1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vecap")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bgwky")
 text = "START"
 
 [node name="save" type="Button" parent="MarginContainer/VBoxContainer" unique_id=484246941]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_4cnc1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vecap")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bgwky")
 text = "SAVE"
 
 [node name="load" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1080042392]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_4cnc1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vecap")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bgwky")
 text = "LOAD"
 
 [node name="clear" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1105086045]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.19215687, 0.19215687, 0.19215687, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_5p8uh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jwtsi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_em8fi")
 text = "CLEAR"
 
 [node name="exit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=937265324]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.19215687, 0.19215687, 0.19215687, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_5p8uh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jwtsi")
+theme_override_styles/hover = SubResource("StyleBoxTexture_em8fi")
 text = "EXIT"
 
 [node name="debug" type="Label" parent="." unique_id=312210524]
+visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -54,6 +148,7 @@ offset_bottom = 280.0
 grow_horizontal = 2
 
 [node name="Label" type="Label" parent="." unique_id=254331024]
+visible = false
 layout_mode = 0
 offset_left = 288.0
 offset_top = 283.0

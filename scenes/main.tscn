@@ -1,49 +1,122 @@
 [gd_scene format=3 uid="uid://dd5hxu0nxf4fw"]
 
 [ext_resource type="Script" uid="uid://clfg2grlelvc1" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://d05352d22pbuj" path="res://assets/img/ui/фон меню.png" id="2_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://b1lbxe7k8ykpl" path="res://assets/img/ui/пауза.png" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dmxtxonejxxta" path="res://assets/img/ui/пауза нажата.png" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dvsqlrakd60c2" path="res://assets/img/ui/пауза ховер.png" id="4_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bo5s7ipauekql" path="res://assets/img/ui/плашка.png" id="6_trceg"]
+[ext_resource type="Texture2D" uid="uid://b1vg6jaflje0q" path="res://assets/img/ui/кнопка акцент база.png" id="7_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://dhbm6gbge22xj" path="res://assets/img/ui/кнопка акцент нажата.png" id="8_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://dsax3ittkioa3" path="res://assets/img/ui/кнопка акцент ховер.png" id="9_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://78xyu5ijjao1" path="res://assets/img/ui/кнопка база.png" id="10_muem4"]
+[ext_resource type="Texture2D" uid="uid://d1gbq47a4q32h" path="res://assets/img/ui/кнопка база нажата.png" id="11_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://cen0lcm4nf15w" path="res://assets/img/ui/кнопка база ховер.png" id="12_0ld40"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tn317"]
+texture = ExtResource("2_jyhfs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m8nf6"]
+texture = ExtResource("3_tbgi4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pgjjs"]
+texture = ExtResource("4_tefeu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_choun"]
+texture = ExtResource("7_a8y0u")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ya4ey"]
+texture = ExtResource("8_jkv2x")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eb6dy"]
+texture = ExtResource("9_jbj1t")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trceg"]
+texture = ExtResource("10_muem4")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a8y0u"]
+texture = ExtResource("11_dp3eg")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jkv2x"]
+texture = ExtResource("12_0ld40")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
 
 [node name="Main" type="Node2D" unique_id=1100212032]
 script = ExtResource("1_o5qli")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=851253304]
 
+[node name="ФонМеню" type="Sprite2D" parent="CanvasLayer" unique_id=1777824850]
+position = Vector2(0, -211.99998)
+scale = Vector2(0.41791046, 0.41791037)
+texture = ExtResource("2_eb6dy")
+offset = Vector2(603, 1311)
+
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1053818408]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 504.0
+offset_bottom = 800.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 
 [node name="pause_button" type="Button" parent="CanvasLayer/MarginContainer" unique_id=324947596]
-custom_minimum_size = Vector2(40, 40)
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = "p"
+theme_override_styles/normal = SubResource("StyleBoxTexture_tn317")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m8nf6")
+theme_override_styles/hover = SubResource("StyleBoxTexture_pgjjs")
 
 [node name="endless" type="Button" parent="CanvasLayer" unique_id=468616850]
-offset_left = 19.0
-offset_top = 303.0
-offset_right = 153.0
-offset_bottom = 490.0
-text = "endless"
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 174.0
+offset_bottom = 414.0
 
 [node name="lvl1" type="Button" parent="CanvasLayer" unique_id=1656788907]
-offset_left = 255.0
-offset_top = 126.0
-offset_right = 339.0
-offset_bottom = 216.0
-text = "1"
+offset_left = 265.0
+offset_top = 161.0
+offset_right = 338.0
+offset_bottom = 263.0
 
 [node name="pause" type="MarginContainer" parent="CanvasLayer" unique_id=1596207382]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = 504.0
+offset_bottom = 800.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 180
 theme_override_constants/margin_right = 80
@@ -51,6 +124,11 @@ theme_override_constants/margin_bottom = 180
 
 [node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/pause" unique_id=779395781]
 layout_mode = 2
+texture = ExtResource("6_trceg")
+patch_margin_left = 68
+patch_margin_top = 68
+patch_margin_right = 68
+patch_margin_bottom = 68
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/pause/NinePatchRect" unique_id=2009038794]
 layout_mode = 1
@@ -62,16 +140,37 @@ grow_vertical = 2
 alignment = 1
 
 [node name="back" type="Button" parent="CanvasLayer/pause/NinePatchRect/VBoxContainer" unique_id=261646707]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "back"
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_choun")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ya4ey")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eb6dy")
+text = "BACK"
 
 [node name="settings" type="Button" parent="CanvasLayer/pause/NinePatchRect/VBoxContainer" unique_id=1243309099]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "settings"
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_choun")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ya4ey")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eb6dy")
+text = "SETTINGS"
 
 [node name="exit" type="Button" parent="CanvasLayer/pause/NinePatchRect/VBoxContainer" unique_id=1164469280]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
-text = "exit"
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.19215687, 0.19215687, 0.19215687, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_trceg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_a8y0u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jkv2x")
+text = "EXIT"
 
 [connection signal="pressed" from="CanvasLayer/MarginContainer/pause_button" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/endless" to="." method="_on_endless_pressed"]

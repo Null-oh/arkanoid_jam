@@ -1,6 +1,31 @@
 [gd_scene format=3 uid="uid://t36g2o6hyjf4"]
 
 [ext_resource type="Script" uid="uid://d34fl6qfih13s" path="res://scripts/device_select.gd" id="1_kskit"]
+[ext_resource type="Texture2D" uid="uid://buyham1t4m4tl" path="res://assets/img/ui/фон стартовое.png" id="2_4cnc1"]
+[ext_resource type="Texture2D" uid="uid://b1vg6jaflje0q" path="res://assets/img/ui/кнопка акцент база.png" id="3_vecap"]
+[ext_resource type="Texture2D" uid="uid://dhbm6gbge22xj" path="res://assets/img/ui/кнопка акцент нажата.png" id="4_bgwky"]
+[ext_resource type="Texture2D" uid="uid://dsax3ittkioa3" path="res://assets/img/ui/кнопка акцент ховер.png" id="5_5p8uh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e4nmn"]
+texture = ExtResource("3_vecap")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7yvm5"]
+texture = ExtResource("4_bgwky")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_efdq0"]
+texture = ExtResource("5_5p8uh")
+texture_margin_left = 47.0
+texture_margin_top = 47.0
+texture_margin_right = 47.0
+texture_margin_bottom = 65.0
 
 [node name="DeviceSelect" type="Control" unique_id=977413504]
 layout_mode = 3
@@ -10,6 +35,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kskit")
+
+[node name="Главная" type="Sprite2D" parent="." unique_id=1834102127]
+position = Vector2(0, -210.00002)
+scale = Vector2(0.41791043, 0.41791043)
+texture = ExtResource("2_4cnc1")
+offset = Vector2(603, 1311)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=569031946]
 layout_mode = 1
@@ -28,15 +59,29 @@ alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1986773173]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.19215687, 0.19215687, 0.19215687, 1)
+theme_override_font_sizes/font_size = 48
 text = "SELECT DEVICE"
 horizontal_alignment = 1
 
 [node name="mobile_btn" type="Button" parent="MarginContainer/VBoxContainer" unique_id=717365816]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_e4nmn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7yvm5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_efdq0")
 text = "MOBILE"
 
 [node name="desktop_btn" type="Button" parent="MarginContainer/VBoxContainer" unique_id=180928858]
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_e4nmn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7yvm5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_efdq0")
 text = "DESKTOP"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/mobile_btn" to="." method="_on_mobile_btn_pressed"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dldwelvwdmia" path="res://scenes/levels/basic_level.gd" id="1_160d1"]
 [ext_resource type="PackedScene" uid="uid://tb1uixtl4kok" path="res://scenes/elements/ball.tscn" id="2_01ajs"]
+[ext_resource type="Texture2D" uid="uid://cypm24pe6i7c4" path="res://assets/img/ui/фон уровней.png" id="2_rjmx2"]
 [ext_resource type="Script" uid="uid://ef14o27uv24x" path="res://scenes/utility/boundries.gd" id="3_rjmx2"]
 [ext_resource type="PackedScene" uid="uid://cwgssm1qeea48" path="res://scenes/elements/ramp.tscn" id="4_2v7c7"]
 [ext_resource type="PackedScene" uid="uid://bfathjtreo2v0" path="res://scenes/utility/level_interface.tscn" id="5_kv6gl"]
@@ -16,6 +17,12 @@ script = ExtResource("1_160d1")
 bricks = NodePath("stages")
 BIG_RAMP = 2
 SMALL_RAMP = 2
+
+[node name="Фон" type="Sprite2D" parent="." unique_id=781893802]
+position = Vector2(0, -295.68158)
+scale = Vector2(0.41791046, 0.4179104)
+texture = ExtResource("2_rjmx2")
+offset = Vector2(603, 1311)
 
 [node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("2_01ajs")]
 position = Vector2(823.79456, 784)
@@ -42,9 +49,6 @@ anchor_mode = 0
 position = Vector2(246, 778)
 
 [node name="interface" parent="." unique_id=2042947597 instance=ExtResource("5_kv6gl")]
-
-[node name="start" parent="interface" index="0" unique_id=554373298]
-visible = false
 
 [node name="goal_slot" parent="interface/header/MarginContainer/HBoxContainer/goal_info" parent_id_path=PackedInt32Array(2042947597, 447403545) index="0" unique_id=645192039]
 ingredient = "almond"

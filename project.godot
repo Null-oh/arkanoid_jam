@@ -21,7 +21,7 @@ Global="*uid://d4esx8wxlpsbs"
 
 [display]
 
-window/size/viewport_width=500
+window/size/viewport_width=504
 window/size/viewport_height=800
 window/stretch/aspect="expand"
 window/handheld/orientation=1
