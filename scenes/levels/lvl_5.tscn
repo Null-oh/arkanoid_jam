@@ -14,6 +14,7 @@ size = Vector2(512, 16)
 
 [node name="LevelTemplate" type="Node2D" unique_id=408841835 node_paths=PackedStringArray("bricks")]
 script = ExtResource("1_160d1")
+level_number = 5
 bricks = NodePath("stages")
 BIG_RAMP = 2
 SMALL_RAMP = 2

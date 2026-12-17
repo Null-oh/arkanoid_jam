@@ -9,6 +9,7 @@ var launch_coords : Vector2
 func _ready() -> void:
 	Global.bonus_added.connect(apply_bonus)
 	shape.scale.x = 1.0
+	actual_texture.texture = Global.ramp_preloads["normal"]
 
 func _process(_delta: float) -> void:
 	launch_coords = launch.global_position
@@ -34,5 +35,3 @@ func apply_bonus(bonus_name : Global.bonus):
 				shape.scale.x = 0.7
 		Global.bonus.LIFE:
 			Global.extra_lives += 1
-		Global.bonus.DED:
-			pass

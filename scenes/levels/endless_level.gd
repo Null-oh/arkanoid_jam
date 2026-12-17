@@ -9,6 +9,7 @@ signal super_ded
 
 
 func _ready():
+	Global.reset_current()
 	interface.begin.connect(on_begin)
 	boundries.ded.connect(on_death)
 

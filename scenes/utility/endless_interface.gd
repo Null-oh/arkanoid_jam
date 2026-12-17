@@ -2,6 +2,8 @@ extends CanvasLayer
 #это интерфейс бесконечного режима
 
 @onready var start = $start
+@onready var record_label: Label = $start/NinePatchRect/VBoxContainer/record_label
+
 signal begin #присоединить к уровню
 @onready var fail = $fail
 @onready var pause = $pause
@@ -25,6 +27,7 @@ var current_goal_ingredients = []
 
 func _ready():
 	start.visible = true
+	record_label.text = str(Global.endless_record)
 	fail.visible = false
 	pause.visible = false
 	
@@ -52,8 +55,7 @@ func _process(_delta):
 	if bricks.get_children().size() == 0:
 		create_page()
 	
-	check_completion()
-	if goal_complete:
+	if check_completion():
 		create_goal()
 		Global.endless_score += 1
 		Global.broken_bricks.clear()
@@ -82,6 +84,8 @@ func create_goal():
 		child.amount = amount
 		child.ingredient = ingredient
 		child.set_slot()
+	
+	set_progress_goal()
 
 func create_page():
 	var page_bricks_number = randi_range(3, 11) #сколько кирпичей на этом листе
@@ -110,6 +114,8 @@ func create_page():
 		brick_instance.sugar_coma = randi_range(0, 1)
 
 func check_completion():
+	if Global.endless_goal.is_empty():
+		return false
 	for brick in Global.endless_goal:
 		if Global.broken_bricks.get(brick, 0) < Global.endless_goal[brick]:
 			return false

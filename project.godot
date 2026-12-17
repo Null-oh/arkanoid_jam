@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="arkanoid_jam"
-run/main_scene="uid://bnab2gxtqsh1"
+run/main_scene="uid://dycl8cf17x47g"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

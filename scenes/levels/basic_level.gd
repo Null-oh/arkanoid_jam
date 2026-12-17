@@ -28,6 +28,7 @@ signal super_ded
 @onready var ramp = $Ramp
 
 func _ready():
+	#Global.reset_current()
 	interface.begin.connect(on_begin)
 	boundries.ded.connect(on_death)
 	
@@ -45,7 +46,6 @@ func _ready():
 	}
 	
 	all_bricks = bricks.find_children("*", "StaticBody2D", true)
-	#print("ON LEVEL bonuses = ", level_bonuses)
 	set_bonuses()
 
 func on_begin():

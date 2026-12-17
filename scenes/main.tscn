@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b1lbxe7k8ykpl" path="res://assets/img/ui/пауза.png" id="2_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://dmxtxonejxxta" path="res://assets/img/ui/пауза нажата.png" id="3_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dvsqlrakd60c2" path="res://assets/img/ui/пауза ховер.png" id="4_tefeu"]
+[ext_resource type="Texture2D" uid="uid://giswlbx6lkbo" path="res://assets/img/ui/кастрюля.png" id="6_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://bo5s7ipauekql" path="res://assets/img/ui/плашка.png" id="6_trceg"]
 [ext_resource type="Texture2D" uid="uid://b1vg6jaflje0q" path="res://assets/img/ui/кнопка акцент база.png" id="7_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://dhbm6gbge22xj" path="res://assets/img/ui/кнопка акцент нажата.png" id="8_jkv2x"]
@@ -96,19 +97,66 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_tn317")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_m8nf6")
 theme_override_styles/hover = SubResource("StyleBoxTexture_pgjjs")
 
-[node name="endless" type="Button" parent="CanvasLayer" unique_id=468616850]
-offset_left = 20.0
-offset_top = 280.0
-offset_right = 174.0
-offset_bottom = 414.0
+[node name="endless" type="TextureButton" parent="CanvasLayer" unique_id=996377133]
+texture_filter = 1
+offset_left = -12.0
+offset_top = 282.0
+offset_right = 686.0
+offset_bottom = 707.0
+scale = Vector2(0.315, 0.315)
+texture_normal = ExtResource("6_a8y0u")
+stretch_mode = 0
 
-[node name="lvl1" type="Button" parent="CanvasLayer" unique_id=1656788907]
+[node name="lvl1" type="TextureButton" parent="CanvasLayer" unique_id=1696591943]
 offset_left = 265.0
 offset_top = 161.0
 offset_right = 338.0
 offset_bottom = 263.0
 
+[node name="lvl2" type="TextureButton" parent="CanvasLayer" unique_id=1305686934]
+offset_left = 343.0
+offset_top = 160.0
+offset_right = 416.0
+offset_bottom = 262.0
+
+[node name="lvl3" type="TextureButton" parent="CanvasLayer" unique_id=97109711]
+offset_left = 420.0
+offset_top = 158.0
+offset_right = 493.0
+offset_bottom = 260.0
+
+[node name="lvl4" type="TextureButton" parent="CanvasLayer" unique_id=1833659929]
+offset_left = 265.0
+offset_top = 286.0
+offset_right = 338.0
+offset_bottom = 388.0
+
+[node name="lvl5" type="TextureButton" parent="CanvasLayer" unique_id=786355182]
+offset_left = 343.0
+offset_top = 285.0
+offset_right = 416.0
+offset_bottom = 387.0
+
+[node name="lvl6" type="TextureButton" parent="CanvasLayer" unique_id=1531352257]
+offset_left = 420.0
+offset_top = 284.0
+offset_right = 493.0
+offset_bottom = 386.0
+
+[node name="lvl7" type="TextureButton" parent="CanvasLayer" unique_id=1200331291]
+offset_left = 266.0
+offset_top = 404.0
+offset_right = 339.0
+offset_bottom = 506.0
+
+[node name="lvl8" type="TextureButton" parent="CanvasLayer" unique_id=1163420988]
+offset_left = 343.0
+offset_top = 403.0
+offset_right = 416.0
+offset_bottom = 505.0
+
 [node name="pause" type="MarginContainer" parent="CanvasLayer" unique_id=1596207382]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -175,6 +223,13 @@ text = "EXIT"
 [connection signal="pressed" from="CanvasLayer/MarginContainer/pause_button" to="." method="_on_pause_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/endless" to="." method="_on_endless_pressed"]
 [connection signal="pressed" from="CanvasLayer/lvl1" to="." method="_on_lvl_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl2" to="." method="_on_lvl_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl3" to="." method="_on_lvl_3_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl4" to="." method="_on_lvl_4_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl5" to="." method="_on_lvl_5_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl6" to="." method="_on_lvl_6_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl7" to="." method="_on_lvl_7_pressed"]
+[connection signal="pressed" from="CanvasLayer/lvl8" to="." method="_on_lvl_8_pressed"]
 [connection signal="pressed" from="CanvasLayer/pause/NinePatchRect/VBoxContainer/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="CanvasLayer/pause/NinePatchRect/VBoxContainer/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/pause/NinePatchRect/VBoxContainer/exit" to="." method="_on_exit_pressed"]

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c0hkli0va7j7g" path="res://assets/img/ui/банка пустая.png" id="3_1uuys"]
 [ext_resource type="Texture2D" uid="uid://1oiwlirj4swp" path="res://assets/img/interface/жизнь.png" id="3_sp0ex"]
 [ext_resource type="Texture2D" uid="uid://78xyu5ijjao1" path="res://assets/img/ui/кнопка база.png" id="3_ui4ic"]
+[ext_resource type="StyleBox" uid="uid://bgo54v1tl10vx" path="res://assets/jar.tres" id="4_2vjq6"]
 [ext_resource type="Texture2D" uid="uid://b1vg6jaflje0q" path="res://assets/img/ui/кнопка акцент база.png" id="5_2mqf8"]
 [ext_resource type="Texture2D" uid="uid://b1lbxe7k8ykpl" path="res://assets/img/ui/пауза.png" id="6_1uuys"]
 [ext_resource type="Texture2D" uid="uid://dhbm6gbge22xj" path="res://assets/img/ui/кнопка акцент нажата.png" id="6_3shxd"]
@@ -17,18 +18,6 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2mqf8"]
 texture = ExtResource("3_1uuys")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_si7bj"]
-bg_color = Color(0.81178766, 0.32086813, 0.5137611, 1)
-border_width_left = 9
-border_width_top = 35
-border_width_right = 9
-border_width_bottom = 8
-border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 13
-corner_radius_bottom_left = 13
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_868kl"]
 texture = ExtResource("6_1uuys")
@@ -146,7 +135,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/background = SubResource("StyleBoxTexture_2mqf8")
-theme_override_styles/fill = SubResource("StyleBoxFlat_si7bj")
+theme_override_styles/fill = ExtResource("4_2vjq6")
+max_value = 1.0
+value = 1.0
 fill_mode = 3
 show_percentage = false
 

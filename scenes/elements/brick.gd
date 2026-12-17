@@ -61,8 +61,9 @@ func _on_collision_body_entered(body: Node2D) -> void:
 			bonus_instance = bonus_scene.instantiate()
 			bonus_instance.type = bonus
 			get_parent().call_deferred("add_child", bonus_instance)
-			bonus_instance.global_position = self.global_position
+			bonus_instance.position = self.position
 		
+		Global.brick_broken.emit()
 		self.queue_free()
 
 func _on_sugar_collision_body_entered(body: Node2D) -> void:

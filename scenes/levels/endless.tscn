@@ -7,12 +7,6 @@
 [ext_resource type="Script" uid="uid://ef14o27uv24x" path="res://scenes/utility/boundries.gd" id="4_jebdc"]
 [ext_resource type="PackedScene" uid="uid://tb1uixtl4kok" path="res://scenes/elements/ball.tscn" id="5_c52pb"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v4v25"]
-bounce = 1.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_j3yc3"]
-radius = 18.110771
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tqlib"]
 size = Vector2(512, 16)
 
@@ -27,14 +21,6 @@ offset = Vector2(603, 1311)
 
 [node name="Ramp" parent="." unique_id=1870165492 instance=ExtResource("2_ku55h")]
 position = Vector2(248, 800)
-
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1393488866]
-physics_material_override = SubResource("PhysicsMaterial_v4v25")
-gravity_scale = 0.3
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1268889064]
-position = Vector2(234, 232)
-shape = SubResource("CircleShape2D_j3yc3")
 
 [node name="endless_interface" parent="." unique_id=2042947597 instance=ExtResource("3_ifem6")]
 
@@ -99,7 +85,7 @@ debug_color = Color(1, 0, 0.3254902, 0.41960785)
 [node name="bricks" type="Node" parent="." unique_id=122903504]
 
 [node name="Ball" parent="." unique_id=445269483 node_paths=PackedStringArray("ramp") instance=ExtResource("5_c52pb")]
-position = Vector2(248, 728)
+position = Vector2(240, 760)
 ramp = NodePath("../Ramp")
 
 [connection signal="body_entered" from="boundries/death" to="boundries" method="_on_death_body_entered"]

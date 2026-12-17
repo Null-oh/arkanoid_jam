@@ -213,7 +213,6 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_hl7h5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_nofk8")
 
 [node name="start" type="MarginContainer" parent="." unique_id=554373298]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -235,7 +234,31 @@ patch_margin_top = 68
 patch_margin_right = 68
 patch_margin_bottom = 68
 
-[node name="temp_start" type="Button" parent="start" unique_id=478622883]
+[node name="VBoxContainer" type="VBoxContainer" parent="start/NinePatchRect" unique_id=1135172945]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="start/NinePatchRect/VBoxContainer" unique_id=1193669942]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "РЕКОРД:"
+
+[node name="record_label" type="Label" parent="start/NinePatchRect/VBoxContainer" unique_id=637044136]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "000"
+
+[node name="temp_start" type="Button" parent="start/NinePatchRect/VBoxContainer" unique_id=478622883]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -390,7 +413,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_6jqra")
 text = "EXIT"
 
 [connection signal="pressed" from="header/MarginContainer/HBoxContainer/right_side/pause" to="." method="_on_pause_pressed"]
-[connection signal="pressed" from="start/temp_start" to="." method="_on_temp_start_pressed"]
+[connection signal="pressed" from="start/NinePatchRect/VBoxContainer/temp_start" to="." method="_on_temp_start_pressed"]
 [connection signal="pressed" from="fail/NinePatchRect/MarginContainer/VBoxContainer/retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="fail/NinePatchRect/MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="pause/NinePatchRect/MarginContainer/VBoxContainer/resume" to="." method="_on_resume_pressed"]

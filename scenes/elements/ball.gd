@@ -8,9 +8,9 @@ var speed_mult : float = 1.5
 
 func _ready() -> void:
 	if !ramp:
-		print("NO RAMP")
+		print("NO RAMP 1")
 	else:
-		await get_tree().create_timer(0.1).timeout
+		#await get_tree().create_timer(0.1).timeout
 		self.global_position = ramp.launch_coords
 	
 	self.linear_damp = 0.0
@@ -19,6 +19,12 @@ func _ready() -> void:
 	
 	Global.bonus_added.connect(apply_bonus)
 	Global.bonus_ended.connect(reset_texture)
+	
+	if !ramp:
+		print("NO RAMP 2")
+	else:
+		await get_tree().create_timer(0.2).timeout
+		self.global_position = ramp.launch_coords
 
 func apply_bonus(bonus_name : Global.bonus):
 	print("ON BALL: ", bonus_name)

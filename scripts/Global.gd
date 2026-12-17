@@ -17,6 +17,8 @@ func set_next_level(previous_level: int):
 
 #level info
 var broken_bricks : Dictionary[String, int]
+@warning_ignore("unused_signal")
+signal brick_broken
 var current_goal : Dictionary[String, int]
 var endless_goal : Dictionary[String, int]
 var endless_score : int = 0
@@ -75,7 +77,11 @@ func get_goal_progress() -> float:
 	
 	if total == 0:
 		return 0.0
-	return float(have) / float(total)
+	
+	print("[on global] have = ", have, ", total = ", total)
+	var result : float = snapped(float(have) / float(total), 0.01)
+	print("[on global] result = ", result)
+	return result
 
 func get_endless_progress() -> float:
 	var total : int = 0
@@ -113,6 +119,9 @@ func reset_current():
 	endless_score = 0
 	extra_lives = 2
 	active_bonuses = []
+	
+	print("GLOBAL RESET CURRENT:")
+	print(endless_score, "/", endless_record)
 
 func reset_whole():
 	device = ""
@@ -245,4 +254,15 @@ var slots_preloads : Dictionary = {
 	"plum" = preload("res://assets/img/interface/ingredients/Слива говнива.png"),
 	"hazelnut" = preload("res://assets/img/interface/ingredients/Фундук.png"),
 	"rosehip" = preload("res://assets/img/interface/ingredients/Шиповник.png"),
+}
+
+var bonuses_preloads : Dictionary = {
+	"big_ball" = preload("res://assets/img/bonuses/Биг болл.png"),
+	"small_ball" = preload("res://assets/img/bonuses/Смолл болл.png"),
+	"big_ramp" = preload("res://assets/img/bonuses/Биг площадка.png"),
+	"small_ramp" = preload("res://assets/img/bonuses/Мини площадка.png"),
+	"fast_ball" = preload("res://assets/img/bonuses/Скорость.png"),
+	"slow_ball" = preload("res://assets/img/bonuses/Замедление.png"),
+	"life" = preload("res://assets/img/bonuses/Жизнь.png"),
+	"death" = preload("res://assets/img/bonuses/чэрэп.png")
 }
