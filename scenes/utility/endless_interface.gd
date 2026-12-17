@@ -32,8 +32,9 @@ func _ready():
 	pause.visible = false
 	
 	extra_lives = Global.extra_lives
-	progress_jar.max_value = 100.0
+	progress_jar.max_value = 1.0
 	progress_jar.value = 0.0
+	Global.brick_broken.connect(set_current_goal_progress)
 	
 	parent = get_parent()
 	
@@ -49,7 +50,7 @@ func _ready():
 
 func _process(_delta):
 	lives_label.text = str(Global.extra_lives)
-	progress_jar.value = Global.get_endless_progress() * 100.0
+	#progress_jar.value = Global.get_endless_progress()
 	score_label.text = str(Global.endless_score)
 	
 	if bricks.get_children().size() == 0:
@@ -61,12 +62,17 @@ func _process(_delta):
 		Global.broken_bricks.clear()
 		goal_complete = false
 
+func set_current_goal_progress():
+	progress_jar.value = Global.get_endless_progress()
+	print("[endl interface] progress set: ", progress_jar.value)
+	print("[endl interface] max value: ", progress_jar.max_value)
+
+
 func set_progress_goal():
 	progress_jar.value = 0
 	progress_jar.max_value = 0
 	for child in goal_info.get_children():
 		progress_jar.max_value += child.amount
-	print("[endless interface] max_jar = ", progress_jar.max_value)
 
 func create_goal():
 	current_goal_ingredients.clear()
@@ -85,7 +91,8 @@ func create_goal():
 		child.ingredient = ingredient
 		child.set_slot()
 	
-	set_progress_goal()
+	print("[endless interface] goal = ", Global.endless_goal)
+	#set_progress_goal()
 
 func create_page():
 	var page_bricks_number = randi_range(3, 11) #сколько кирпичей на этом листе

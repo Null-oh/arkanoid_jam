@@ -93,7 +93,12 @@ func get_endless_progress() -> float:
 	
 	if total == 0:
 		return 0.0
-	return float(have) / float(total)
+	
+	print("[on global] have = ", have, ", total = ", total)
+	var result : float = snapped(float(have) / float(total), 0.01)
+	print("[on global] result = ", result)
+	
+	return result
 
 #save info
 var device : String = "":
